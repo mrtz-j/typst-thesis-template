@@ -31,6 +31,14 @@ jobs:
         run: |
           nix -Lv develop .#default -c sd 'version = "[0-9]+\.[0-9]+\.[0-9]+"' 'version = \"${{ github.ref_name }}\"' typst.toml
           nix -Lv develop .#default -c sd 'modern-uit-thesis:[0-9]+\.[0-9]+\.[0-9]+' 'modern-uit-thesis:${{ github.ref_name }}' README.md
+      - name: Package Check
+        run: |
+          nix -Lv develop .#default -c sh -euc '
+            typship install ci
+            cd "${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/ci/modern-uit-thesis/${{ github.ref_name }}"
+            sd "\"\.\./\.\./lib\.typ\"" "\"@preview/modern-uit-thesis:${{ github.ref_name }}\"" template/utils/global.typ
+            typst-package-check check
+          '
       - name: Commit Bumped Version
         run: |
           git config --global user.name 'github-actions[bot]'
