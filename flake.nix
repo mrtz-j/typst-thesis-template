@@ -11,6 +11,10 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    package-check = {
+      url = "github:typst/package-check";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     inputs:
@@ -19,6 +23,7 @@
       imports = [ inputs.treefmt-nix.flakeModule ];
       perSystem =
         {
+          inputs',
           system,
           config,
           pkgs,
@@ -56,6 +61,7 @@
               treefmt
               typos
               typship
+              inputs'.package-check.packages.default
               sd
             ];
 
