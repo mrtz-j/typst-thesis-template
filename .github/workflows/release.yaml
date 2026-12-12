@@ -36,8 +36,10 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout $GIT_BRANCH
-          git commit -am 'chore: Automated version bump'
-          git push -u origin $GIT_BRANCH
+          if ! git diff --quiet; then
+            git commit -am 'chore: Automated version bump'
+            git push -u origin $GIT_BRANCH
+          fi
       - name: Create Release
         id: create_release
         uses: softprops/action-gh-release@v3
