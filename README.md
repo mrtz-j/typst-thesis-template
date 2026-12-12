@@ -2,7 +2,7 @@
 
 Port of the [uit-thesis](https://github.com/egraff/uit-thesis)-latex template to Typst.
 
-[`thesis.typ`](template/thesis.typ) contains a full usage example, see [`thesis.pdf`](template/thesis.pdf) for a rendered PDF.
+[`thesis.typ`](template/thesis.typ) contains a full usage example, see [`thesis.pdf`](https://github.com/mrtz-j/typst-thesis-template/blob/0.1.7/template/thesis.pdf) for a rendered PDF.
 
 ## Usage
 
@@ -26,7 +26,7 @@ If you'd like to use the main fonts instead, simply upload the `.ttf`s or `.otf`
 These defaults can be overridden via the `body-font`, `heading-font`, `raw-font` and `math-font` parameters of the `thesis`
 function, each taking a font family name or an array of fallbacks (`math-font` defaults to `body-font`):
 
-```typ
+```typ ignore
 #show: thesis.with(
   // ...
   body-font: ("Libertinus Serif", "XCharter"),
@@ -39,7 +39,7 @@ The required `.otf` font files are in the `opentype` directory of the archive.
 
 If you're running Typst locally, install the fonts in a directory of your choosing and specify it with `--font-path`.
 
-> [!IMPORTANT]
+> **Important:**
 > We use XCharter to access additional font features not available in Charter, such as smallcaps and old style figures.
 > If you instead use the fallback font Charter to compile your document, be aware that these are unavailable.
 
