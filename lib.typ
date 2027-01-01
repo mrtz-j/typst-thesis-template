@@ -10,7 +10,7 @@
   gls, glspl, make-glossary, print-glossary, register-glossary,
 )
 #import "@preview/codly:2.0.0"
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 #import cosmos.fancy: *
 
 #import "modules/frontpage.typ": frontpage
